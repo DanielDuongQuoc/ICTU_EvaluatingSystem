@@ -6,6 +6,10 @@
 # dotenv files
 .env
 
+# App config with secrets (API keys, DB passwords)
+# Use App.config.example as a template, copy to App.config locally
+**/App.config
+
 # User-specific files
 *.rsuser
 *.suo
