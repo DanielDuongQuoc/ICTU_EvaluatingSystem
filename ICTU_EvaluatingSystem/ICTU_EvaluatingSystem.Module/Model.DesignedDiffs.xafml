@@ -1,0 +1,64 @@
+<?xml version="1.0" ?>
+<Application Title="Hệ thống Đánh giá Học phần AI">
+  <BOModel>
+    <Class Name="DevExpress.Persistent.BaseImpl.EF.PermissionPolicy.PermissionPolicyUser" Caption="Base User" />
+    <Class Name="ICTU_EvaluatingSystem.Module.BusinessObjects.ClassRoom" Caption="Lớp học" />
+    <Class Name="ICTU_EvaluatingSystem.Module.BusinessObjects.StudentSubmission" Caption="Bài nộp" />
+    <Class Name="ICTU_EvaluatingSystem.Module.BusinessObjects.AssessmentQuestion" Caption="Câu hỏi trong đề" />
+    <Class Name="ICTU_EvaluatingSystem.Module.BusinessObjects.AssessmentAssignment" Caption="Phát bài kiểm tra" />
+    <Class Name="ICTU_EvaluatingSystem.Module.BusinessObjects.QuestionBank" Caption="Câu hỏi" />
+    <Class Name="ICTU_EvaluatingSystem.Module.BusinessObjects.Assessment" Caption="Đề kiểm tra" />
+    <Class Name="ICTU_EvaluatingSystem.Module.BusinessObjects.Subject" Caption="Học phần" />
+    <Class Name="ICTU_EvaluatingSystem.Module.BusinessObjects.AIAgent.EvaluationJob" Caption="Evaluation Job" />
+    <Class Name="ICTU_EvaluatingSystem.Module.BusinessObjects.AIAgent.EvaluationContextSnapshot" Caption="Context Snapshot" />
+    <Class Name="ICTU_EvaluatingSystem.Module.BusinessObjects.AIAgent.ModelExecutionLog" Caption="Execution Log" />
+  </BOModel>
+  <NavigationItems>
+    <Items>
+      <Item Id="Tài liệu học phần" Caption="📚 Tài liệu học phần" ImageName="BO_List" Index="0" />
+      <Item Id="Ngân hàng câu hỏi" Caption="🏦 Ngân hàng câu hỏi" ImageName="BO_Audit_ChangeHistory" Index="1" />
+      <Item Id="Tạo &amp; Quản lý đề" Caption="📝 Tạo &amp; Quản lý đề" ImageName="BO_Task" Index="2" />
+      <Item Id="Phát bài" Caption="📤 Phát bài" ImageName="BO_Scheduler" Index="3" />
+      <Item Id="Chấm bài &amp; Duyệt" Caption="✅ Chấm bài &amp; Duyệt" ImageName="BO_Resume" Index="4" />
+      <Item Id="AI Agent" Caption="🤖 AI Agent" ImageName="BO_Audit_ChangeHistory" Index="5" />
+      <Item Id="Student Management" Caption="👨‍🎓 Quản lý sinh viên" ImageName="BO_Organization" Index="6" />
+      <Item Id="Default" Caption="⚙️ Hệ thống" Index="7" />
+    </Items>
+  </NavigationItems>
+  <Options>
+    <LayoutManagerOptions RequiredFieldMark="*" />
+  </Options>
+  <Views>
+    <ListView Id="ApplicationUser_ListView" Caption="Users" />
+    <ListView Id="StudentSubmission_ListView" Caption="Bài nộp sinh viên">
+      <Columns>
+        <ColumnInfo Id="DisplayName" Index="0" />
+        <ColumnInfo Id="StatusLabel" Index="1" />
+        <ColumnInfo Id="FinalScore" Index="2" />
+        <ColumnInfo Id="TotalScore" Caption="Điểm AI" Index="3" />
+        <ColumnInfo Id="TeacherScore" Caption="Điểm GV" Index="4" />
+        <ColumnInfo Id="GradedAt" Index="5" />
+      </Columns>
+    </ListView>
+    <ListView Id="QuestionBank_ListView" Caption="Ngân hàng câu hỏi">
+      <Columns>
+        <ColumnInfo Id="TypeLabel" Caption="Dạng" Index="0" />
+        <ColumnInfo Id="StatusLabel" Caption="Trạng thái" Index="1" />
+        <ColumnInfo Id="Subject" Index="2" />
+        <ColumnInfo Id="CLO" Index="3" />
+        <ColumnInfo Id="DifficultyLabel" Caption="Độ khó" Index="4" />
+        <ColumnInfo Id="Content" Index="5" />
+      </Columns>
+    </ListView>
+    <ListView Id="Assessment_ListView" Caption="Đề kiểm tra">
+      <Columns>
+        <ColumnInfo Id="Title" Index="0" />
+        <ColumnInfo Id="Subject" Index="1" />
+        <ColumnInfo Id="StatusLabel" Caption="Trạng thái" Index="2" />
+        <ColumnInfo Id="ExamType" Caption="Dạng đề" Index="3" />
+        <ColumnInfo Id="DurationMinutes" Caption="Thời gian (phút)" Index="4" />
+        <ColumnInfo Id="QuestionCount" Caption="Số câu" Index="5" />
+      </Columns>
+    </ListView>
+  </Views>
+</Application>
